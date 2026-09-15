@@ -16,7 +16,9 @@ import net.minecraft.resources.Identifier;
 //?} else if >=1.21.9 {
 /*import net.minecraft.resources.ResourceLocation;
 *///?}
-import org.lwjgl.glfw.GLFW;
+//? if <26.3 {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 public final class NoSignGUIFabric implements ClientModInitializer {
     //? if >=1.21.11 {
@@ -29,8 +31,13 @@ public final class NoSignGUIFabric implements ClientModInitializer {
 
     private static final KeyMapping TOGGLE_GUI_KEY = new KeyMapping(
             "key.nosigngui.toggle",
-            InputConstants.Type.KEYSYM,
+            //? if >=26.3 {
+            InputConstants.Type.KEYBOARD,
+            InputConstants.KEY_G,
+            //?} else {
+            /*InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_G,
+            *///?}
             //? if >=1.21.9 {
             CATEGORY
             //?} else {

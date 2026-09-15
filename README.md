@@ -1,6 +1,6 @@
 # CoolAid's NoSignGUI
 ![](https://img.shields.io/badge/Loaders-Fabric%2fForge%2fNeoForge-red?style=for-the-badge)
-![](https://img.shields.io/badge/Versions-1.16.5_|_1.20.1_|_1.21.1_|_26.1_|_26.2-red?style=for-the-badge)
+![](https://img.shields.io/badge/Versions-1.20.1_|_1.21.1_|_26.1_|_26.2_|_26.3-red?style=for-the-badge)
 ![](https://img.shields.io/badge/Environments-Client-red?style=for-the-badge)
 
 ### Allows you to toggle the sign text interface off and on!

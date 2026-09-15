@@ -13,7 +13,13 @@ public abstract class MixinClientPacketListener {
 
     @Inject(method = "handleOpenSignEditor", at = @At("HEAD"), cancellable = true)
     private void onHandleOpenSignEditor(ClientboundOpenSignEditorPacket packet, CallbackInfo info) {
-        if (NoSignGUI.shouldSkipPlacedSignGui(packet.getPos())) {
+        if (NoSignGUI.shouldSkipPlacedSignGui(
+                //? if >=26.3 {
+                packet.pos()
+                //?} else {
+                /*packet.getPos()
+                *///?}
+        )) {
             info.cancel();
         }
     }

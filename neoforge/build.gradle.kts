@@ -28,6 +28,7 @@ val publishMinecraftVersions = when (minecraftVersion) {
     "26.1.1" -> listOf("26.1.1")
     "26.1.2" -> listOf("26.1.2")
     "26.2" -> listOf("26.2")
+    "26.3" -> listOf("26.3")
     else -> error("No NeoForge publishing versions configured for Minecraft $minecraftVersion")
 }
 val commonProject = requireNotNull(sc.node.sibling("common")?.project) {
