@@ -1,4 +1,4 @@
-name: Publish all versions
+name: Publish Minecraft release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Validate every upload without publishing
+        description: Validate the selected release without publishing
         required: true
         type: boolean
         default: true
@@ -55,16 +55,40 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Build every Stonecutter version
-        run: ./gradlew --no-daemon --no-watch-fs buildAll
+      - name: Select release Minecraft version
+        id: release
+        shell: bash
+        run: |
+          minecraft="$(sed -n 's/^release\.minecraft = "\([^"]*\)"$/\1/p' stonecutter.properties.toml)"
+          if [[ ! "$minecraft" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "Set release.minecraft to a Minecraft version in stonecutter.properties.toml."
+            exit 1
+          fi
+          echo "minecraft=$minecraft" >> "$GITHUB_OUTPUT"
+
+      - name: Build release jars
+        env:
+          MINECRAFT: ${{ steps.release.outputs.minecraft }}
+        run: |
+          ./gradlew --no-daemon --no-watch-fs \
+            ":fabric:$MINECRAFT:buildAndCollect" \
+            ":forge:$MINECRAFT:buildAndCollect" \
+            ":neoforge:$MINECRAFT:buildAndCollect"
 
       - name: Upload compiled jars
         uses: actions/upload-artifact@v7
         with:
-          name: nosigngui-${{ github.run_id }}-all-versions
-          path: build/libs/**/*.jar
+          name: nosigngui-${{ github.run_id }}-${{ steps.release.outputs.minecraft }}
+          path: build/libs/*/${{ steps.release.outputs.minecraft }}/*/*.jar
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish to Modrinth and CurseForge in Minecraft version order
-        run: ./gradlew --no-daemon --no-watch-fs publishAll -Ppublish.dryRun="$PUBLISH_DRY_RUN"
+      - name: Publish release to Modrinth and CurseForge
+        env:
+          MINECRAFT: ${{ steps.release.outputs.minecraft }}
+        run: |
+          ./gradlew --no-daemon --no-watch-fs \
+            ":fabric:$MINECRAFT:publishMods" \
+            ":forge:$MINECRAFT:publishMods" \
+            ":neoforge:$MINECRAFT:publishMods" \
+            -Ppublish.dryRun="$PUBLISH_DRY_RUN"

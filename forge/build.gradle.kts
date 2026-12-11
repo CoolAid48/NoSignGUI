@@ -30,6 +30,7 @@ val publishMinecraftVersions = when (minecraftVersion) {
     "26.1.1" -> listOf("26.1.1")
     "26.1.2" -> listOf("26.1.2")
     "26.2" -> listOf("26.2")
+    "26.4" -> listOf("26.4")
     else -> error("No Forge publishing versions configured for Minecraft $minecraftVersion")
 }
 val commonProject = requireNotNull(sc.node.sibling("common")?.project) {

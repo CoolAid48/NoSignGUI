@@ -24,7 +24,9 @@ import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 *///?}
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLPaths;
-import org.lwjgl.glfw.GLFW;
+//? if <26.3 {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 @Mod(NoSignGUI.MOD_ID)
 public final class NoSignGUIForge {
@@ -44,8 +46,13 @@ public final class NoSignGUIForge {
 
         private static final KeyMapping TOGGLE_GUI_KEY = new KeyMapping(
                 "key.nosigngui.toggle",
-                InputConstants.Type.KEYSYM,
+                //? if >=26.3 {
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_G,
+                //?} else {
+                /*InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_G,
+                *///?}
                 //? if >=1.21.9 {
                 CATEGORY
                 //?} else {

@@ -1,7 +1,8 @@
 mod.id = "nosigngui"
 mod.name = "NoSignGUI"
 mod.group = "me.coolaid"
-mod.version = "4.2.0"
+mod.version = "4.3.0"
+release.minecraft = "26.4"
 
 deps.fabric_loader = "0.19.2"
 
@@ -33,6 +34,9 @@ loom.platform = "neoforge"
 loom.platform = "neoforge"
 
 [neoforge."26.3"]
+loom.platform = "neoforge"
+
+[neoforge."26.4"]
 loom.platform = "neoforge"
 
 ["1.16.5"]
@@ -129,3 +133,15 @@ deps.fabric_loader = "0.19.5"
 deps.fabric_api = "0.160.5+26.3"
 deps.neoforge_version = "26.3.0.0-beta"
 deps.neoforge_loader_range = "[26.3,26.4)"
+
+["26.4"]
+mod.mc_compat_fabric = "26.4"
+mod.mc_compat_forgelike = "[26.4,26.5)"
+mod.mc_compat_neoforge = "[26.4,26.5)"
+mod.pack_format = "104"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.3+26.4"
+deps.forge_version = "67.0.4"
+deps.forge_loader_range = "[67,68)"
+deps.neoforge_version = "26.4.0.19-beta"
+deps.neoforge_loader_range = "[26.4,26.5)"
